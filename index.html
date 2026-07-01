@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UserManager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Delete Modal -->
+<div id="deleteModal">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <h3 class="modal-title">Delete User?</h3>
+    <p class="modal-sub">This action cannot be undone.</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+      <button class="modal-confirm" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="logo-mark">⚡</div>
+      <span class="brand-name">UserManager</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="navDashboard" onclick="goBack()">🏠 Dashboard</button>
+      <button class="nav-tab" id="navAdd" onclick="goAdd()">➕ Add User</button>
+    </div>
+    <div class="nav-badge" id="navBadge">0 users</div>
+  </div>
+</nav>
+
+<!-- DASHBOARD PAGE -->
+<div id="dashboardPage">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <h2 class="hero-title">Team Dashboard</h2>
+        <p class="hero-sub">View, search, edit and remove team members.</p>
+      </div>
+      <button class="hero-btn" onclick="goAdd()">+ Add User</button>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#6366f122;color:#6366f1">👥</div>
+        <div>
+          <div class="stat-num" id="statTotal" style="color:#6366f1">0</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#10b98122;color:#10b981">🔍</div>
+        <div>
+          <div class="stat-num" id="statShowing" style="color:#10b981">0</div>
+          <div class="stat-label">Showing</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#f59e0b22;color:#f59e0b">✏️</div>
+        <div>
+          <div class="stat-num" id="statRoles" style="color:#f59e0b">0</div>
+          <div class="stat-label">Active Roles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- List Section -->
+  <div class="list-wrap">
+    <div class="list-card">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="text" placeholder="Search by name or role…" oninput="onSearch()" />
+          <button id="clearBtn" onclick="clearSearch()">✕</button>
+        </div>
+      </div>
+
+      <div class="table-head" id="tableHead" style="display:none">
+        <span class="th-name">Name</span>
+        <span class="th-role">Role</span>
+        <span class="th-actions">Actions</span>
+      </div>
+
+      <ul id="userList"></ul>
+
+      <div id="emptyState">
+        <div class="empty-icon" id="emptyIcon">👥</div>
+        <p class="empty-title" id="emptyTitle">No users yet</p>
+        <p class="empty-sub" id="emptySub">Click "Add User" to get started.</p>
+        <button class="empty-btn" id="emptyBtn" onclick="goAdd()">+ Add First User</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM PAGE -->
+<div id="formPage">
+  <div class="breadcrumb">
+    <button class="bread-link" onclick="goBack()">← Dashboard</button>
+    <span class="bread-sep">/</span>
+    <span class="bread-current" id="breadCurrent">Add User</span>
+  </div>
+
+  <div class="form-card">
+    <div class="form-header">
+      <div class="form-header-icon" id="formHeaderIcon">👤</div>
+      <div>
+        <h2 class="form-title" id="formTitle">Add New User</h2>
+        <p class="form-subtitle" id="formSubtitle">Fill in the details below</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Live Preview -->
+    <div id="previewRow">
+      <div id="previewAvatar"></div>
+      <div>
+        <div id="previewName" style="font-weight:600;font-size:15px;"></div>
+        <div id="previewRole" style="color:#94a3b8;font-size:13px;"></div>
+      </div>
+    </div>
+
+    <!-- Fields -->
+    <label class="field-label">Full Name <span class="req">*</span></label>
+    <input class="field-input" id="nameInput" type="text" placeholder="e.g. Jane Doe" oninput="onNameInput()" onkeydown="onEnter(event)" autofocus />
+
+    <label class="field-label">Role <span class="opt">(optional)</span></label>
+    <input class="field-input" id="roleInput" type="text" placeholder="e.g. Designer, Developer…" oninput="onRoleInput()" onkeydown="onEnter(event)" />
+
+    <div class="form-btns">
+      <button class="cancel-btn" onclick="goBack()">Cancel</button>
+      <button class="save-btn" id="saveBtn" onclick="handleSave()">✅ Add User</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
